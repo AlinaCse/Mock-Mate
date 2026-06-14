@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= pageTitle %> | MockMate</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <main class="container py-4">
+    <%- include('../partials/flash') %>
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <h1 class="h2"><%= question.title %></h1>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge text-bg-primary"><%= question.difficulty %></span>
+          <span class="badge text-bg-secondary"><%= question.topic %></span>
+          <span class="badge text-bg-light"><%= question.type %></span>
+        </div>
+        <p class="question-description"><%= question.description %></p>
+        <% if (question.companies.length) { %>
+          <p class="small text-muted">Companies: <%= question.companies.join(', ') %></p>
+        <% } %>
+      </div>
+      <div class="col-lg-4">
+        <div class="side-panel">
+          <h2 class="h5">Progress</h2>
+          <p class="small text-muted mb-3">
+            Current: <%= progress ? progress.status : 'unsolved' %>
+            <% if (progress && progress.nextReviewDate) { %>
+              · Review <%= progress.nextReviewDate.toDateString() %>
+            <% } %>
+          </p>
+          <form action="/progress/<%= question._id %>" method="POST">
+            <div class="mb-3">
+              <label class="form-label" for="status">Status</label>
+              <select class="form-select" id="status" name="status">
+                <% ['unsolved','solved','revisit'].forEach((status) => { %>
+                  <option value="<%= status %>" <%= progress && progress.status === status ? 'selected' : '' %>><%= status %></option>
+                <% }) %>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="timeSpent">Time spent seconds</label>
+              <input class="form-control" id="timeSpent" name="timeSpent" type="number" min="0" value="0">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="notes">Notes</label>
+              <textarea class="form-control" id="notes" name="notes" rows="4"><%= progress ? progress.notes : '' %></textarea>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Save Progress</button>
+          </form>
+          <% if (String(question.createdBy._id || question.createdBy) === String(currentUser._id)) { %>
+            <form class="mt-3" action="/questions/<%= question._id %>?_method=DELETE" method="POST">
+              <button class="btn btn-outline-danger w-100" type="submit">Delete Question</button>
+            </form>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

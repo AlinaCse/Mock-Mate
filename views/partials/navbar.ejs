@@ -1,0 +1,29 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/dashboard">MockMate</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <% if (currentUser) { %>
+          <li class="nav-item"><a class="nav-link" href="/dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/questions">Questions</a></li>
+          <li class="nav-item"><a class="nav-link" href="/mock/setup">Mock</a></li>
+          <li class="nav-item"><a class="nav-link" href="/analytics">Analytics</a></li>
+        <% } %>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <% if (currentUser) { %>
+          <span class="navbar-text small"><%= currentUser.name %> · <%= currentUser.streak %> day streak</span>
+          <form action="/logout" method="POST" class="m-0">
+            <button class="btn btn-outline-light btn-sm" type="submit">Logout</button>
+          </form>
+        <% } else { %>
+          <a class="btn btn-outline-light btn-sm" href="/login">Login</a>
+          <a class="btn btn-warning btn-sm" href="/register">Register</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
